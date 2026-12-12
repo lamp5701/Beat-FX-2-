@@ -32,6 +32,8 @@ juce_add_plugin(BeatFX
     PRODUCT_NAME "Beat FX"
 )
 
+juce_generate_juce_header(BeatFX)
+
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Resources/bg_plate.png")
     set(RES_DIR "Resources")
 else()
