@@ -561,7 +561,7 @@ juce::File BeatFXAudioProcessor::getPresetDirectory()
     return dir;
 }
 
-bool BeatFXAudioProcessor::savePresetToDisk(const juce::String& presetName) const
+bool BeatFXAudioProcessor::savePresetToDisk(const juce::String& presetName)
 {
     auto cleanName = presetName.trim();
     if (cleanName.isEmpty())

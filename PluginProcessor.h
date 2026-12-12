@@ -39,7 +39,7 @@ public:
 
     // Persistent preset management on disk
     static juce::File getPresetDirectory();
-    bool savePresetToDisk(const juce::String& presetName) const;
+    bool savePresetToDisk(const juce::String& presetName);
     bool loadPresetFromDisk(const juce::String& presetName);
     juce::StringArray getSavedUserPresetNames() const;
 
