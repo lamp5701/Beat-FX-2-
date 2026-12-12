@@ -1,1 +1,26 @@
 
+name: Build Beat FX VST3 (Windows)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target BeatFX_VST3
+
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeatFX-VST3-Windows
+          path: build/BeatFX_artefacts/Release/VST3/Beat FX.vst3
+          if-no-files-found: error
